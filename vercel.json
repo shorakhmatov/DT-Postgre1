@@ -1,37 +1,35 @@
 {
-  "functions": {
-    "api/**/*.php": {
-      "runtime": "vercel-php@0.7.0"
+  "version": 2,
+  "builds": [
+    {
+      "src": "api.php",
+      "use": "vercel-php@0.7.0"
+    },
+    {
+      "src": "index.php",
+      "use": "vercel-php@0.7.0"
+    },
+    {
+      "src": "**",
+      "use": "@vercel/static"
     }
-  },
+  ],
   "rewrites": [
     {
       "source": "/",
-      "destination": "/client/index.html"
+      "destination": "/index.php"
     },
     {
       "source": "/client/(.*)",
       "destination": "/client/$1"
     },
     {
-      "source": "/api/alpha",
-      "destination": "/api/alpha.php"
-    },
-    {
-      "source": "/api/beta",
-      "destination": "/api/beta.php"
-    },
-    {
-      "source": "/api/gamma",
-      "destination": "/api/gamma.php"
-    },
-    {
-      "source": "/api/health",
-      "destination": "/api/health.php"
+      "source": "/api/(.*)",
+      "destination": "/api.php"
     },
     {
       "source": "/health",
-      "destination": "/api/health.php"
+      "destination": "/api.php"
     }
   ],
 
