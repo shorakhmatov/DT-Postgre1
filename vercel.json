@@ -3,14 +3,14 @@
     "api/index.php": {
       "runtime": "vercel-php@0.7.0"
     },
-    "index.php": {
+    "api/home.php": {
       "runtime": "vercel-php@0.7.0"
     }
   },
   "rewrites": [
     {
       "source": "/",
-      "destination": "/index.php"
+      "destination": "/api/home.php"
     },
     {
       "source": "/client/(.*)",
