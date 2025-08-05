@@ -1,16 +1,9 @@
 {
-  "version": 2,
-  "name": "dt-postgre-system",
-  "builds": [
-    {
-      "src": "api/**/*.php",
-      "use": "vercel-php@0.6.0"
-    },
-    {
-      "src": "client/**/*",
-      "use": "@vercel/static"
+  "functions": {
+    "api/**/*.php": {
+      "runtime": "vercel-php@0.7.0"
     }
-  ],
+  },
   "rewrites": [
     {
       "source": "/",
