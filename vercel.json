@@ -1,5 +1,4 @@
 {
-  "version": 2,
   "builds": [
     {
       "src": "api.php",
@@ -8,49 +7,24 @@
     {
       "src": "index.php",
       "use": "vercel-php@0.7.0"
-    },
-    {
-      "src": "**",
-      "use": "@vercel/static"
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
-      "destination": "/index.php"
+      "src": "/",
+      "dest": "/index.php"
     },
     {
-      "source": "/client/(.*)",
-      "destination": "/client/$1"
+      "src": "/client/(.*)",
+      "dest": "/client/$1"
     },
     {
-      "source": "/api/(.*)",
-      "destination": "/api.php"
+      "src": "/api/(.*)",
+      "dest": "/api.php"
     },
     {
-      "source": "/health",
-      "destination": "/api.php"
-    }
-  ],
-
-
-  "headers": [
-    {
-      "source": "/api/(.*)",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Access-Control-Allow-Methods",
-          "value": "GET, POST, OPTIONS"
-        },
-        {
-          "key": "Access-Control-Allow-Headers",
-          "value": "Content-Type"
-        }
-      ]
+      "src": "/health",
+      "dest": "/api.php"
     }
   ]
 }
