@@ -51,12 +51,7 @@
     "REDIS_PORT": "@redis_port",
     "ENVIRONMENT": "production"
   },
-  "functions": {
-    "api/**/*.php": {
-      "runtime": "vercel-php@0.6.0",
-      "maxDuration": 30
-    }
-  },
+
   "headers": [
     {
       "source": "/api/(.*)",
