@@ -11,34 +11,34 @@
       "use": "@vercel/static"
     }
   ],
-  "routes": [
+  "rewrites": [
     {
-      "src": "/",
-      "dest": "/client/index.html"
+      "source": "/",
+      "destination": "/client/index.html"
     },
     {
-      "src": "/client/(.*)",
-      "dest": "/client/$1"
+      "source": "/client/(.*)",
+      "destination": "/client/$1"
     },
     {
-      "src": "/api/alpha",
-      "dest": "/api/alpha.php"
+      "source": "/api/alpha",
+      "destination": "/api/alpha.php"
     },
     {
-      "src": "/api/beta",
-      "dest": "/api/beta.php"
+      "source": "/api/beta",
+      "destination": "/api/beta.php"
     },
     {
-      "src": "/api/gamma",
-      "dest": "/api/gamma.php"
+      "source": "/api/gamma",
+      "destination": "/api/gamma.php"
     },
     {
-      "src": "/api/health",
-      "dest": "/api/health.php"
+      "source": "/api/health",
+      "destination": "/api/health.php"
     },
     {
-      "src": "/health",
-      "dest": "/api/health.php"
+      "source": "/health",
+      "destination": "/api/health.php"
     }
   ],
   "env": {
