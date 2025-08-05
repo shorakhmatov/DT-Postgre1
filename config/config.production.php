@@ -1,15 +1,14 @@
 <?php
 /**
  * Продакшн конфигурация для хостинга
- * Скопируйте этот файл в config.php и настройте под ваш хостинг
  */
 
 // Настройки PostgreSQL для хостинга
 define('DB_HOST', 'localhost'); // Или IP адрес сервера БД
 define('DB_PORT', '5432');
-define('DB_NAME', 'your_database_name'); // Имя вашей базы данных
-define('DB_USER', 'your_db_username');   // Пользователь БД
-define('DB_PASS', 'your_secure_password'); // Надежный пароль
+define('DB_NAME', 'test-postge'); 
+define('DB_USER', 'test1');   // Пользователь БД
+define('DB_PASS', '12345678Did'); // Надежный пароль
 
 // Настройки Redis для хостинга
 define('REDIS_HOST', '127.0.0.1'); // Или адрес Redis сервера
