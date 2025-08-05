@@ -1,0 +1,76 @@
+# Apache Configuration for DT-PostgreSQL System
+# Безопасность и оптимизация для продакшн среды
+
+# Включение модуля rewrite
+RewriteEngine On
+
+# Безопасность - запрет доступа к конфигурационным файлам
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "*.log">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<FilesMatch "\.(sql|md|bat|gitkeep)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Запрет доступа к директориям без index файлов
+Options -Indexes
+
+# Редирект на главную страницу клиента
+RewriteRule ^$ client/ [R=301,L]
+
+# Безопасные заголовки
+<IfModule mod_headers.c>
+    # Защита от XSS
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Для API endpoints - CORS заголовки
+    <FilesMatch "\.(php)$">
+        Header always set Access-Control-Allow-Origin "*"
+        Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+        Header always set Access-Control-Allow-Headers "Content-Type"
+    </FilesMatch>
+</IfModule>
+
+# Кэширование статических файлов
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType application/json "access plus 0 seconds"
+</IfModule>
+
+# Сжатие файлов
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Настройки PHP для продакшн
+<IfModule mod_php.c>
+    php_value display_errors Off
+    php_value log_errors On
+    php_value error_log logs/php_errors.log
+    php_value max_execution_time 60
+    php_value memory_limit 256M
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>

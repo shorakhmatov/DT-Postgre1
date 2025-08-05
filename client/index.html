@@ -368,44 +368,17 @@
             </div>
 
             <div class="last-update">
-                Последнее обновление: <span id="lastUpdateTime">-</span>
+                Последнее обновление: <span id="lastUpdateTime">-</span><br>
+                Платформа: <span id="platformInfo">Загрузка...</span>
             </div>
         </div>
     </div>
-
-    <script>
-        let statsUpdateInterval;
-        let isRunning = false;
-
-        // Запуск скрипта Beta
-        async function runBetaScript() {
-            if (isRunning) return;
-
-            const n = document.getElementById('repeatCount').value;
-            const button = document.getElementById('runButton');
-            const alertContainer = document.getElementById('alertContainer');
-
-            if (!n || n < 1) {
-                showAlert('Пожалуйста, введите корректное количество повторов', 'error');
-                return;
             }
 
-            isRunning = true;
-            button.disabled = true;
-            button.innerHTML = '<span class="loading"></span> Выполняется...';
-
-            try {
-                const response = await fetch(`../scripts/beta.php?n=${n}`);
-                const result = await response.json();
-
-                if (result.status === 'completed') {
-                    showAlert(`Скрипт Beta выполнен успешно! Запрошено: ${n}, Успешно: ${result.execution_stats.successful_runs}`, 'success');
-                    updateExecutionStatus(result);
-                } else {
-                    showAlert(`Ошибка выполнения: ${result.message}`, 'error');
-                }
-            } catch (error) {
-                showAlert(`Ошибка запроса: ${error.message}`, 'error');
+            .category-quantity {
+                font-weight: 700;
+                color: #28a745;
+                font-size: 1.1em;
             } finally {
                 isRunning = false;
                 button.disabled = false;
@@ -423,15 +396,23 @@
             }
         }
 
-        // Получение статистики от скрипта Gamma
+        // Получение статистики от скрипта Gamma (адаптировано для Vercel)
         async function updateStatistics() {
             try {
-                const response = await fetch('../scripts/gamma.php');
+                const response = await fetch('/api/gamma');
                 const result = await response.json();
 
                 if (result.status === 'success' && result.data) {
                     updateStatsDisplay(result.data);
                     document.getElementById('lastUpdateTime').textContent = result.meta.generated_at;
+                    
+                    // Показываем информацию о платформе
+                    if (result.meta.platform === 'vercel') {
+                        const platformInfo = document.getElementById('platformInfo');
+                        if (platformInfo) {
+                            platformInfo.textContent = `Vercel (${result.meta.region || 'unknown region'})`;
+                        }
+                    }
                 } else {
                     console.error('Ошибка получения статистики:', result.message);
                 }

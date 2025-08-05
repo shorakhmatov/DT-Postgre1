@@ -1,0 +1,43 @@
+{
+    "name": "dt-postgre/order-management-system",
+    "description": "Система управления заказами с PostgreSQL, PHP скриптами и веб-клиентом",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Developer",
+            "email": "developer@example.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "ext-pdo": "*",
+        "ext-pdo_pgsql": "*",
+        "ext-redis": "*",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-mbstring": "Для корректной работы с UTF-8",
+        "ext-curl": "Для HTTP запросов",
+        "ext-zip": "Для архивирования логов"
+    },
+    "autoload": {
+        "files": [
+            "config/config.php"
+        ]
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "php -r \"echo 'Установка завершена. Запустите install.php для настройки.\\n';\""
+        ],
+        "test": [
+            "php health.php"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

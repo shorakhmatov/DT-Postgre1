@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "name": "dt-postgre-system",
+  "builds": [
+    {
+      "src": "api/**/*.php",
+      "use": "vercel-php@0.6.0"
+    },
+    {
+      "src": "client/**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/client/index.html"
+    },
+    {
+      "src": "/client/(.*)",
+      "dest": "/client/$1"
+    },
+    {
+      "src": "/api/alpha",
+      "dest": "/api/alpha.php"
+    },
+    {
+      "src": "/api/beta",
+      "dest": "/api/beta.php"
+    },
+    {
+      "src": "/api/gamma",
+      "dest": "/api/gamma.php"
+    },
+    {
+      "src": "/api/health",
+      "dest": "/api/health.php"
+    },
+    {
+      "src": "/health",
+      "dest": "/api/health.php"
+    }
+  ],
+  "env": {
+    "DB_HOST": "@db_host",
+    "DB_PORT": "@db_port", 
+    "DB_NAME": "@db_name",
+    "DB_USER": "@db_user",
+    "DB_PASS": "@db_pass",
+    "REDIS_HOST": "@redis_host",
+    "REDIS_PORT": "@redis_port",
+    "ENVIRONMENT": "production"
+  },
+  "functions": {
+    "api/**/*.php": {
+      "runtime": "vercel-php@0.6.0",
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type"
+        }
+      ]
+    }
+  ]
+}
