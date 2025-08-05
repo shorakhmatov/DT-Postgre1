@@ -1,0 +1,19 @@
+# Исключаем файлы, которые не нужны для Vercel
+Dockerfile
+docker-compose.yml
+nginx.conf
+.htaccess
+*.md
+start_server.bat
+.git/
+.gitignore
+
+# Исключаем файлы разработки
+*.log
+logs/
+temp/
+tmp/
+
+# Исключаем конфигурации других хостингов
+railway.json
+nixpacks.toml
